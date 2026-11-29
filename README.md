@@ -7,6 +7,12 @@ its quest files and other players are never touched, so it works on any server, 
 
 Works with the BetterQuesting in GTNH 2.9.0 to 2.9.2 (3.8.92-GTNH and 3.8.94-GTNH).
 
+## Installing
+
+Get the jar from the [Releases](../../releases) page and put it in your client's `mods` folder. Use the plain
+`chapterorder-<version>.jar`; the `-dev` and `-sources` jars are for developers. It only needs BetterQuesting, which
+GTNH already has.
+
 ## Use
 
 - Open the quest book's chapter list, make sure its **Lock Tray** padlock (top right of the list) is **unlocked**,
@@ -23,7 +29,8 @@ Each server and single player world keeps its own order.
 
 The order is saved in `config/chapterorder/`, one file per server (`mp_<address>.txt`) or single player world
 (`sp_<save folder>.txt`). Each line is `<chapter id>: <name>`, the same layout as BetterQuesting's own
-`QuestLinesOrder.txt`. Only the id counts, the name is just there to make the file readable.
+`QuestLinesOrder.txt`. Only the id counts, the name is just there to make the file readable. You can edit the file
+by hand while the game is closed.
 
 If the server adds a chapter later, it shows up right after the chapter it follows in the server's order. Chapters
 the server removes are dropped. Chapters you can't see yet keep their place among the others.
