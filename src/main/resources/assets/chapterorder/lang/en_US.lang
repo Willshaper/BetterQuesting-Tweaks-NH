@@ -1,0 +1,4 @@
+chapterorder.command.usage=/chapterorder reset
+chapterorder.command.help=Drag a chapter in the quest book to move it. "/chapterorder reset" goes back to the server's order here.
+chapterorder.command.reset=Chapter order reset. The quest book uses the server's order here again.
+chapterorder.command.reset.none=There is no saved chapter order here. The quest book already uses the server's order.
