@@ -50,6 +50,8 @@ public class ChapterDragPanel implements IGuiPanel {
     /** Holding a dragged chapter this close to the list's top or bottom edge scrolls the list. */
     private static final int SCROLL_EDGE = 12;
     private static final float SCROLL_PIXELS_PER_MS = 0.25F;
+    /** Space between the lifted row's edges and its chapter name. */
+    private static final int TEXT_PADDING = 4;
 
     private static final int COLOR_SOURCE_ROW = 0x60000000;
     private static final int COLOR_DROP_LINE = 0xFFFFD040;
@@ -264,19 +266,21 @@ public class ChapterDragPanel implements IGuiPanel {
         int width = transform.getWidth();
         int sourceY = pressedRow * ROW_HEIGHT;
         int gap = Orders.gapAt(mouseY, ROW_HEIGHT, rows.size());
-        int liftedY = mouseY - ROW_HEIGHT / 2;
+        int liftedY = mouseY - (ROW_HEIGHT / 2);
 
+        // Gui.drawRect leaves blending off and the colour set; put back what BetterQuesting had.
+        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT);
         Gui.drawRect(0, sourceY, width, sourceY + ROW_HEIGHT, COLOR_SOURCE_ROW);
         if ((gap != pressedRow) && (gap != pressedRow + 1)) {
-            Gui.drawRect(0, gap * ROW_HEIGHT - 1, width, gap * ROW_HEIGHT + 1, COLOR_DROP_LINE);
+            Gui.drawRect(0, (gap * ROW_HEIGHT) - 1, width, (gap * ROW_HEIGHT) + 1, COLOR_DROP_LINE);
         }
         Gui.drawRect(ICON_WIDTH, liftedY, width, liftedY + ROW_HEIGHT, COLOR_LIFTED_ROW);
         font.drawStringWithShadow(
-            font.trimStringToWidth(names.get(pressedRow), width - ICON_WIDTH - 8),
-            ICON_WIDTH + 4,
-            liftedY + (ROW_HEIGHT - font.FONT_HEIGHT) / 2 + 1,
+            font.trimStringToWidth(names.get(pressedRow), width - ICON_WIDTH - (2 * TEXT_PADDING)),
+            ICON_WIDTH + TEXT_PADDING,
+            liftedY + ((ROW_HEIGHT - font.FONT_HEIGHT) / 2) + 1,
             COLOR_LIFTED_TEXT);
-        GL11.glColor4f(1F, 1F, 1F, 1F);
+        GL11.glPopAttrib();
     }
 
     private void drop(int from, int y) {

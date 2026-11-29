@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  */
 public final class OrderFile {
 
-    private static final Pattern FORMATTING = Pattern.compile("§.");
+    private static final Pattern FORMATTING = Pattern.compile("\u00a7.");
     private static final String HEADER = "# Chapter Order: your own order of the quest book chapters here."
         + " One chapter per line, \"<id>: <name>\"; only the id counts. Delete this file, or run"
         + " /chapterorder reset, to go back to the server's order.";

@@ -42,7 +42,7 @@ public final class OrderStore {
             try {
                 cached = OrderFile.read(file(key));
             } catch (IOException e) {
-                ChapterOrderMod.LOG.warn("Could not read {}", file(key), e);
+                ChapterOrderMod.LOG.warn("could not read {}", file(key), e);
                 cached = null;
             }
         }
@@ -61,7 +61,7 @@ public final class OrderStore {
         try {
             OrderFile.write(file(key), order, names);
         } catch (IOException e) {
-            ChapterOrderMod.LOG.warn("Could not save {}", file(key), e);
+            ChapterOrderMod.LOG.warn("could not save {}", file(key), e);
         }
     }
 
