@@ -27,9 +27,10 @@ import betterquesting.api2.utils.QuestTranslation;
  * Lies over the quest book's chapter list and lets the player drag a chapter to another place in it.
  *
  * <p>
- * A press on a chapter goes to the chapter's button as usual, so a plain click still opens it. Only once the mouse
- * moves a few pixels with the button held does it become a drag. Letting go drops the chapter, and the release is
- * kept from the button. Letting go outside the list cancels the drag.
+ * Dragging only works while the list's Lock Tray button is unlocked, so a locked tray keeps the order safe from stray
+ * drags. A press on a chapter goes to the chapter's button as usual, so a plain click still opens it. Only once the
+ * mouse moves a few pixels with the button held does it become a drag. Letting go drops the chapter, and the release
+ * is kept from the button. Letting go outside the list cancels the drag.
  * </p>
  *
  * <p>
@@ -134,7 +135,7 @@ public class ChapterDragPanel implements IGuiPanel {
         if (button == 0) {
             swallowRelease = false;
         }
-        if ((button == 0) && (mx >= ICON_WIDTH) && transform.contains(mx, my)) {
+        if ((button == 0) && (mx >= ICON_WIDTH) && transform.contains(mx, my) && host.chapterorder$canReorder()) {
             pressedRow = Math.min(rows.size() - 1, my / ROW_HEIGHT);
             pressX = mx;
             pressY = my;

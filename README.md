@@ -9,8 +9,10 @@ Works with the BetterQuesting in GTNH 2.9.0 to 2.9.2 (3.8.92-GTNH and 3.8.94-GTN
 
 ## Use
 
-- Open the quest book's chapter list and **drag a chapter** up or down. A yellow line shows where it will go.
-  Drag to the top or bottom edge of the list to scroll it.
+- Open the quest book's chapter list, make sure its **Lock Tray** padlock (top right of the list) is **unlocked**,
+  and **drag a chapter** up or down. A yellow line shows where it will go. Drag to the top or bottom edge of the
+  list to scroll it.
+- While the tray is locked, chapters can't be dragged, so the order is safe from stray drags.
 - A plain click still opens the chapter. A drag only starts once the mouse moves a few pixels.
 - Let go outside the list to cancel.
 - `/chapterorder reset` goes back to the server's order on the server (or world) you're in.

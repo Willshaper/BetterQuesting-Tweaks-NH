@@ -2,7 +2,7 @@
   {
     "modid": "chapterorder",
     "name": "Chapter Order",
-    "description": "Drag BetterQuesting chapters (quest lines) into your own order. Client-side: the order is saved on your PC, per server or world, and the server's quest files are never touched. /chapterorder reset puts back the server's order.",
+    "description": "Drag BetterQuesting chapters (quest lines) into your own order while the chapter list's Lock Tray is unlocked. Client-side: the order is saved on your PC, per server or world, and the server's quest files are never touched. /chapterorder reset puts back the server's order.",
     "version": "${modVersion}",
     "mcversion": "1.7.10",
     "authorList": [
