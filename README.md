@@ -4,6 +4,8 @@ Small additions to the BetterQuesting quest book, for Minecraft 1.7.10 / GT New 
 
 - **Chapter order:** drag the quest book's chapters into your own order.
 - **Hide completed chapters:** a button that leaves chapters you've finished out of the chapter list.
+- **Hide locked chapters in View Mode:** BetterQuesting's Hide Locked Quest Lines works while View Mode is on, so
+  you see only the chapters you've reached, with every quest in them.
 - **NEI in quest slots:** quest item slots that cycle through several items, like "any planks", skip the items NEI
   hides and show your NEI favorites. Both can be turned off in the mod's options.
 
@@ -49,6 +51,20 @@ quest book theme, and is greyed out while completed chapters are hidden.
 A hidden chapter still opens from everything else that leads to it: quest search, pins, links in quest descriptions,
 and a quest's dependencies and dependants. The chapter you have open stays open when you hide it.
 
+## Hide locked chapters in View Mode
+
+BetterQuesting's **View Mode** shows every quest, including ones you haven't unlocked yet. That also makes every
+chapter count as unlocked, so **Hide Locked Quest Lines** hides nothing while View Mode is on.
+
+With both turned on, this mod has the chapter list hide the chapters you couldn't see without View Mode: the ones
+where no quest is done, unlocked or next up. Inside the chapters you can see, View Mode still shows every quest
+(apart from hidden ones and secret ones you haven't unlocked, as always). Search, NEI's quest tab, quest links and
+the dependency menus keep following View Mode, so a quest in a hidden chapter can still be found and opened.
+
+It only changes that combination: with View Mode or Hide Locked Quest Lines off, the quest book works as before.
+It's on by default; the option is **Hide Locked Quest Lines in View Mode** in the mod's Config screen. The View Mode
+button only shows when BetterQuesting's own config has "View mode button" turned on.
+
 ## NEI in quest slots
 
 Both options are on by default. Turn them off in **Mods → BetterQuesting Tweaks → Config**, or in
@@ -66,9 +82,10 @@ never changes; only what the slot shows.
 ## How it works
 
 BetterQuesting's own data is never changed. Client mixins on the quest book screen (`GuiQuestLines`) swap in your
-chapter order where its chapter list reads the order, leave completed chapters out while the list is laid out, and add
-the drag panel and the button. The quest line editor for operators still shows and edits the server's real order. The
-NEI options hook BetterQuesting's item slots and cycling icons, and only load when NEI is installed.
+chapter order where its chapter list reads the order, judge locked chapters without View Mode when asked to, leave
+completed chapters out while the list is laid out, and add the drag panel and the button. The quest line editor for
+operators still shows and edits the server's real order. The NEI options hook BetterQuesting's item slots and cycling
+icons, and only load when NEI is installed.
 
 ## Building
 

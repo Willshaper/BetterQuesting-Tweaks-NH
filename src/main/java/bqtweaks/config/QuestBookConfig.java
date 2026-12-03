@@ -14,4 +14,9 @@ public class QuestBookConfig {
     @Config.DefaultBoolean(false)
     @Config.Name("Hide Completed Quest Lines")
     public static boolean hideCompletedQuestLines = false;
+
+    @Config.Comment("With BetterQuesting's View Mode and Hide Locked Quest Lines both on, the chapter list hides the chapters you couldn't see without View Mode. Inside the chapters, View Mode still shows every quest. Without this, View Mode makes every chapter count as unlocked, so Hide Locked Quest Lines hides nothing.")
+    @Config.DefaultBoolean(true)
+    @Config.Name("Hide Locked Quest Lines in View Mode")
+    public static boolean hideLockedInViewMode = true;
 }
