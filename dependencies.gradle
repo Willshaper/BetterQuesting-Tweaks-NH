@@ -1,12 +1,17 @@
-// Compiled against the BetterQuesting version in the GTNH 2.9.2 pack (3.8.94-GTNH). The classes and members this mod
-// hooks are the same in 3.8.92-GTNH (GTNH 2.9.0). UniMixins (the mixin runtime) is added automatically because
-// usesMixins = true.
+/*
+ * Dependencies for BetterQuesting Tweaks.
+ *
+ * BetterQuesting draws the quest book, GTNHLib reads the config, and NEI (optional) owns the hide list and the
+ * favorites. All are compile-only here (the player already has them) and on the dev runtime for runClient.
+ */
 dependencies {
-    // compileOnly: BetterQuesting is always present in GTNH and is the mixin target. Not bundled.
     compileOnly("com.github.GTNewHorizons:BetterQuesting:3.8.94-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:GTNHLib:0.11.58:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.9.21-GTNH:dev") { transitive = false }
 
-    // Dev only (not published): lets runClient load BetterQuesting and what it needs.
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:BetterQuesting:3.8.94-GTNH:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.11.58:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.21-GTNH:dev")
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")

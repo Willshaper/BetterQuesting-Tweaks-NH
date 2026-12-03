@@ -2,3 +2,8 @@
 tasks.named("test", Test) {
     useJUnitPlatform()
 }
+
+// The dev client loads the hooked BetterQuesting classes at startup and logs whether the mixins applied.
+tasks.matching { it.name.startsWith("runClient") && it instanceof JavaExec }.configureEach {
+    systemProperty "bqtweaks.selfTest", "true"
+}

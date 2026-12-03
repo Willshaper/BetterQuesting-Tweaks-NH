@@ -1,15 +1,16 @@
 [
   {
-    "modid": "chapterorder",
-    "name": "Chapter Order",
-    "description": "Drag BetterQuesting chapters (quest lines) into your own order while the chapter list's Lock Tray is unlocked. Client-side: the order is saved on your PC, per server or world, and the server's quest files are never touched. /chapterorder reset puts back the server's order.",
+    "modid": "bqtweaks",
+    "name": "BetterQuesting Tweaks",
+    "description": "Small client-side additions to the BetterQuesting quest book. Drag chapters into your own order while the chapter list's Lock Tray is unlocked (/chapterorder reset puts back the server's order). Hide completed chapters with the check mark button under Hide Locked Quest Lines. Quest item slots skip the items NEI hides and show your NEI favorites (both can be turned off under Config in the mod list). Everything is saved on your PC; the server's quest files are never touched.",
     "version": "${modVersion}",
     "mcversion": "1.7.10",
     "authorList": [
       "Willshaper"
     ],
     "dependencies": [
-      "betterquesting"
+      "betterquesting",
+      "gtnhlib"
     ]
   }
 ]

@@ -1,19 +1,27 @@
-# Chapter Order
+# BetterQuesting Tweaks
 
-Put the chapters of the BetterQuesting quest book in your own order, for Minecraft 1.7.10 / GT New Horizons.
+Small additions to the BetterQuesting quest book, for Minecraft 1.7.10 / GT New Horizons:
 
-**Client-side only.** The order is saved on your PC and only changes what your own quest book shows. The server,
+- **Chapter order:** drag the quest book's chapters into your own order.
+- **Hide completed chapters:** a button that leaves chapters you've finished out of the chapter list.
+- **NEI in quest slots:** quest item slots that cycle through several items, like "any planks", skip the items NEI
+  hides and show your NEI favorites. Both can be turned off in the mod's options.
+
+**Client-side only.** Everything is saved on your PC and only changes what your own quest book shows. The server,
 its quest files and other players are never touched, so it works on any server, and the server doesn't need the mod.
 
-Works with the BetterQuesting in GTNH 2.9.0 to 2.9.2 (3.8.92-GTNH and 3.8.94-GTNH).
+Made for GTNH 2.9.2 (BetterQuesting 3.8.94-GTNH). This mod used to be called Chapter Order.
 
 ## Installing
 
 Get the jar from the [Releases](../../releases) page and put it in your client's `mods` folder. Use the plain
-`chapterorder-<version>.jar`; the `-dev` and `-sources` jars are for developers. It only needs BetterQuesting, which
-GTNH already has.
+`bqtweaks-<version>.jar`; the `-dev` and `-sources` jars are for developers. It needs BetterQuesting and GTNHLib,
+which GTNH already has. NEI is only needed for the NEI options.
 
-## Use
+Coming from Chapter Order: remove the `chapterorder` jar. Your saved chapter orders move to the new place by
+themselves on the first start. While the old jar is still there, this mod leaves the chapter list alone.
+
+## Chapter order
 
 - Open the quest book's chapter list, make sure its **Lock Tray** padlock (top right of the list) is **unlocked**,
   and **drag a chapter** up or down. A yellow line shows where it will go. Drag to the top or bottom edge of the
@@ -23,23 +31,44 @@ GTNH already has.
 - Let go outside the list to cancel.
 - `/chapterorder reset` goes back to the server's order on the server (or world) you're in.
 
-Each server and single player world keeps its own order.
-
-## How the order is kept
-
-The order is saved in `config/chapterorder/`, one file per server (`mp_<address>.txt`) or single player world
-(`sp_<save folder>.txt`). Each line is `<chapter id>: <name>`, the same layout as BetterQuesting's own
-`QuestLinesOrder.txt`. Only the id counts, the name is just there to make the file readable. You can edit the file
-by hand while the game is closed.
+Each server and single player world keeps its own order. It is saved in `config/bqtweaks/chapterorder/`, one file
+per server (`mp_<address>.txt`) or single player world (`sp_<save folder>.txt`). Each line is
+`<chapter id>: <name>`, the same layout as BetterQuesting's own `QuestLinesOrder.txt`. Only the id counts, the name
+is just there to make the file readable. You can edit the file by hand while the game is closed.
 
 If the server adds a chapter later, it shows up right after the chapter it follows in the server's order. Chapters
 the server removes are dropped. Chapters you can't see yet keep their place among the others.
 
+## Hide completed chapters
+
+The check mark button in the quest book's left column, right under BetterQuesting's **Hide Locked Quest Lines**
+button, hides the chapters with a green check mark: every quest done and nothing left to claim. A chapter with a
+reward still to claim keeps its row until you claim it. The button looks like BetterQuesting's own toggles in your
+quest book theme, and is greyed out while completed chapters are hidden.
+
+A hidden chapter still opens from everything else that leads to it: quest search, pins, links in quest descriptions,
+and a quest's dependencies and dependants. The chapter you have open stays open when you hide it.
+
+## NEI in quest slots
+
+Both options are on by default. Turn them off in **Mods → BetterQuesting Tweaks → Config**, or in
+`config/bqtweaks.cfg`:
+
+- **Skip NEI Hidden Items:** quest item slots skip the items NEI hides (hidden items and enabled Hide presets), the
+  same way NEI's recipe screen does. A slot never ends up empty.
+- **Prefer NEI Favorites:** when a slot can take one of your NEI favorites, it shows only the favorites. NEI's
+  **Toggle Favorite** key (Shift + F) works on quest slots, and the Shift + click list of valid items puts favorites
+  first.
+
+Quest editors always show every item, so editing a quest still shows what it really accepts. What a task accepts
+never changes; only what the slot shows.
+
 ## How it works
 
-BetterQuesting's own data is never changed. A client mixin on the quest book screen (`GuiQuestLines`) swaps in your
-order where its chapter list reads the order from BetterQuesting, and adds a panel on top of the list that handles the
-drag. The quest line editor for operators still shows and edits the server's real order.
+BetterQuesting's own data is never changed. Client mixins on the quest book screen (`GuiQuestLines`) swap in your
+chapter order where its chapter list reads the order, leave completed chapters out while the list is laid out, and add
+the drag panel and the button. The quest line editor for operators still shows and edits the server's real order. The
+NEI options hook BetterQuesting's item slots and cycling icons, and only load when NEI is installed.
 
 ## Building
 
