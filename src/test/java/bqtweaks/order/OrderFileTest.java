@@ -3,7 +3,6 @@ package bqtweaks.order;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -51,9 +50,9 @@ class OrderFileTest {
     @Test
     void formatWritesIdAndPlainName() {
         UUID a = UUID.randomUUID();
-        List<String> lines = OrderFile.format(Arrays.asList(a), id -> "\u00a76Gold\u00a7r\nName");
+        List<String> lines = OrderFile.format(Arrays.asList(a), id -> "\u00a76Gold\u00a7r\nName", "# header");
 
-        assertTrue(lines.get(0).startsWith("#"));
+        assertEquals("# header", lines.get(0));
         assertEquals(OrderFile.encode(a) + ": Gold Name", lines.get(1));
     }
 
@@ -63,7 +62,7 @@ class OrderFileTest {
         List<UUID> order = Arrays.asList(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID());
 
         assertNull(OrderFile.read(file));
-        OrderFile.write(file, order, id -> null);
+        OrderFile.write(file, order, id -> null, "# header");
         assertEquals(order, OrderFile.read(file));
     }
 }

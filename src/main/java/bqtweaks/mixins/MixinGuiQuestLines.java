@@ -1,8 +1,10 @@
 package bqtweaks.mixins;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.spongepowered.asm.mixin.Final;
@@ -32,8 +34,10 @@ import betterquesting.api2.utils.Tuple2;
 import betterquesting.client.gui2.GuiQuestLines;
 import betterquesting.questing.QuestLineDatabase;
 import bqtweaks.client.ChapterDragPanel;
+import bqtweaks.client.ChapterHideButtons;
 import bqtweaks.client.ChapterListHost;
 import bqtweaks.client.ChapterOrder;
+import bqtweaks.client.HiddenChapters;
 import bqtweaks.client.HideCompletedButton;
 import bqtweaks.client.QuestVisibility;
 import bqtweaks.config.QuestBookConfig;
@@ -47,10 +51,11 @@ import bqtweaks.filter.ChapterRows;
  * <li>{@code refreshChapterVisibility} also decides which chapters are locked: none of their quests shown. View Mode
  * shows every quest, so with it on no chapter is locked. With View Mode and Hide Locked Quest Lines both on, the
  * chapters are judged by the quests shown without View Mode instead.</li>
- * <li>{@code buildChapterList} lays out the rows from {@code visChapters}. Completed chapters are taken out of that
- * list while the rows are laid out and put back after, because the quest book's total completion is worked out from
- * the same list. The drag panel is added on top of the rows; dragging only works while the Lock Tray button is
- * unlocked.</li>
+ * <li>{@code buildChapterList} lays out the rows from {@code visChapters}. Completed chapters, and while the Lock Tray
+ * is locked the chapters the player hid, are taken out of that list while the rows are laid out and put back after,
+ * because the quest book's total completion is worked out from the same list. The drag panel is added on top of the
+ * rows. While the Lock Tray is unlocked, chapters can be dragged, and every row gets an eye button to hide or show
+ * its chapter, with the hidden ones dimmed.</li>
  * <li>{@code initPanel} builds the left button column; the Hide Completed Quest Lines button goes right under
  * BetterQuesting's Hide Locked Quest Lines button.</li>
  * </ul>
@@ -82,9 +87,17 @@ public abstract class MixinGuiQuestLines implements ChapterListHost {
     @Shadow
     private void refreshChapterVisibility() {}
 
-    /** Every chapter row while the completed ones are taken out of {@code visChapters}. */
+    /** Every chapter row while the hidden and completed ones are taken out of {@code visChapters}. */
     @Unique
     private List<Tuple2<Map.Entry<UUID, IQuestLine>, Integer>> bqtweaks$allChapters;
+
+    /** The Lock Tray was unlocked when the list was last built: hidden chapters are listed, with the eye buttons. */
+    @Unique
+    private boolean bqtweaks$arranging;
+
+    /** The chapters the player hid, as of the last time the list was built. */
+    @Unique
+    private Set<UUID> bqtweaks$hidden = Collections.emptySet();
 
     @Unique
     private boolean bqtweaks$hideButtonAdded;
@@ -131,13 +144,26 @@ public abstract class MixinGuiQuestLines implements ChapterListHost {
     }
 
     @Inject(method = "buildChapterList", at = @At("HEAD"))
-    private void bqtweaks$takeOutCompletedChapters(CallbackInfo ci) {
-        if (!QuestBookConfig.hideCompletedQuestLines) {
+    private void bqtweaks$takeOutChapters(CallbackInfo ci) {
+        boolean hideCompleted = QuestBookConfig.hideCompletedQuestLines;
+        boolean arranging = bqtweaks$canReorder();
+        Set<UUID> hidden = HiddenChapters.current();
+
+        this.bqtweaks$arranging = arranging;
+        this.bqtweaks$hidden = hidden;
+        if (!hideCompleted && (arranging || hidden.isEmpty())) {
             return;
         }
 
         this.bqtweaks$allChapters = new ArrayList<>(this.visChapters);
-        this.visChapters.removeIf(row -> ChapterRows.showsCheckMark(row.getSecond()));
+        this.visChapters.removeIf(
+            row -> ChapterRows.leftOut(
+                row.getSecond(),
+                hidden.contains(
+                    row.getFirst()
+                        .getKey()),
+                hideCompleted,
+                arranging));
     }
 
     @Inject(method = "buildChapterList", at = @At("TAIL"))
@@ -148,7 +174,10 @@ public abstract class MixinGuiQuestLines implements ChapterListHost {
             this.bqtweaks$allChapters = null;
         }
 
-        ChapterDragPanel.attach(this.cvLines, this.btnListRef, this);
+        ChapterDragPanel.attach(this.cvLines, this.btnListRef, this, this.bqtweaks$arranging);
+        if (this.bqtweaks$arranging) {
+            ChapterHideButtons.attach(this.cvLines, this.btnListRef, this.bqtweaks$hidden, this);
+        }
     }
 
     @Inject(method = "initPanel", at = @At("HEAD"))

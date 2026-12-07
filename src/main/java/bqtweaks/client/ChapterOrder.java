@@ -9,7 +9,6 @@ import java.util.UUID;
 import bqtweaks.order.Orders;
 
 import betterquesting.api.questing.IQuestLine;
-import betterquesting.api2.utils.QuestTranslation;
 import betterquesting.questing.QuestLineDatabase;
 
 /**
@@ -60,9 +59,6 @@ public final class ChapterOrder {
     }
 
     public static void save(List<UUID> order) {
-        OrderStore.save(order, id -> {
-            IQuestLine chapter = QuestLineDatabase.INSTANCE.get(id);
-            return (chapter == null) ? null : QuestTranslation.translateQuestLineName(id, chapter);
-        });
+        OrderStore.save(order);
     }
 }

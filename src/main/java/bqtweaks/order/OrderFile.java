@@ -15,9 +15,10 @@ import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 
 /**
- * Reads and writes an order file. It has one chapter per line, {@code <id>: <name>}, the same layout as
- * BetterQuesting's own {@code QuestLinesOrder.txt}. Only the id counts; the name is there to make the file readable.
- * Blank lines, lines starting with {@code #} and lines without a valid id are skipped.
+ * Reads and writes a list of chapters: a chapter order, or the chapters hidden from the chapter list. It has one
+ * chapter per line, {@code <id>: <name>}, the same layout as BetterQuesting's own {@code QuestLinesOrder.txt}. Only
+ * the id counts; the name is there to make the file readable. Blank lines, lines starting with {@code #} and lines
+ * without a valid id are skipped.
  *
  * <p>
  * The id is BetterQuesting's: the UUID's 16 bytes in URL-safe Base64, as in {@code UuidConverter}.
@@ -26,13 +27,10 @@ import javax.annotation.Nullable;
 public final class OrderFile {
 
     private static final Pattern FORMATTING = Pattern.compile("\u00a7.");
-    private static final String HEADER = "# Chapter Order: your own order of the quest book chapters here."
-        + " One chapter per line, \"<id>: <name>\"; only the id counts. Delete this file, or run"
-        + " /chapterorder reset, to go back to the server's order.";
 
     private OrderFile() {}
 
-    /** @return the order in {@code file}, or null if there is no such file */
+    /** @return the chapters in {@code file}, or null if there is no such file */
     @Nullable
     public static List<UUID> read(File file) throws IOException {
         if (!file.isFile()) {
@@ -41,13 +39,15 @@ public final class OrderFile {
         return parse(Files.readAllLines(file.toPath(), StandardCharsets.UTF_8));
     }
 
-    public static void write(File file, List<UUID> order, Function<UUID, String> names) throws IOException {
+    /** @param header the first line, a {@code #} comment saying what the file is */
+    public static void write(File file, List<UUID> chapters, Function<UUID, String> names, String header)
+        throws IOException {
         File parent = file.getParentFile();
 
         if ((parent != null) && !parent.isDirectory() && !parent.mkdirs()) {
             throw new IOException("Could not create " + parent);
         }
-        Files.write(file.toPath(), format(order, names), StandardCharsets.UTF_8);
+        Files.write(file.toPath(), format(chapters, names, header), StandardCharsets.UTF_8);
     }
 
     static List<UUID> parse(List<String> lines) {
@@ -73,11 +73,11 @@ public final class OrderFile {
         return order;
     }
 
-    static List<String> format(List<UUID> order, Function<UUID, String> names) {
-        List<String> lines = new ArrayList<>(order.size() + 1);
+    static List<String> format(List<UUID> chapters, Function<UUID, String> names, String header) {
+        List<String> lines = new ArrayList<>(chapters.size() + 1);
 
-        lines.add(HEADER);
-        for (UUID id : order) {
+        lines.add(header);
+        for (UUID id : chapters) {
             String name = names.apply(id);
 
             name = (name == null) ? ""

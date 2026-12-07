@@ -3,6 +3,7 @@
 Small additions to the BetterQuesting quest book, for Minecraft 1.7.10 / GT New Horizons:
 
 - **Chapter order:** drag the quest book's chapters into your own order.
+- **Hide chapters:** hide the chapters you don't want in the chapter list, and show them again whenever you like.
 - **Hide completed chapters:** a button that leaves chapters you've finished out of the chapter list.
 - **Hide locked chapters in View Mode:** BetterQuesting's Hide Locked Quest Lines works while View Mode is on, so
   you see only the chapters you've reached, with every quest in them.
@@ -40,6 +41,26 @@ is just there to make the file readable. You can edit the file by hand while the
 
 If the server adds a chapter later, it shows up right after the chapter it follows in the server's order. Chapters
 the server removes are dropped. Chapters you can't see yet keep their place among the others.
+
+## Hide chapters
+
+- Unlock the chapter list's **Lock Tray** padlock. Every row gets an **eye** button at its right end. Click it to
+  hide that chapter; the eye gets crossed out and the row is dimmed.
+- Lock the tray again and the hidden chapters are gone from the list.
+- To bring one back, unlock the tray: hidden chapters are listed again, dimmed. Click the crossed-out eye to show it.
+- `/chapterorder unhide` shows every hidden chapter again on the server (or world) you're in.
+
+So while the tray is unlocked you see every chapter and can drag them and hide or show them; while it's locked you
+see only the ones you kept. If you keep the tray unlocked all the time, hidden chapters stay listed (dimmed): lock it
+to tidy them away.
+
+A hidden chapter still opens from everything else that leads to it: quest search, pins, links in quest descriptions,
+and a quest's dependencies and dependants. Hiding the chapter you have open doesn't close it. Hidden chapters keep
+their place in your chapter order, still count towards the quest book's **Total**, and stay hidden when they have a
+reward to claim.
+
+Each server and single player world keeps its own hidden chapters, in `config/bqtweaks/hiddenchapters/`, in the same
+layout as the order files. Chapters the server adds later are shown.
 
 ## Hide completed chapters
 
@@ -83,7 +104,8 @@ never changes; only what the slot shows.
 
 BetterQuesting's own data is never changed. Client mixins on the quest book screen (`GuiQuestLines`) swap in your
 chapter order where its chapter list reads the order, judge locked chapters without View Mode when asked to, leave
-completed chapters out while the list is laid out, and add the drag panel and the button. The quest line editor for
+hidden and completed chapters out while the list is laid out, and add the drag panel, the eye buttons and the
+button. The quest line editor for
 operators still shows and edits the server's real order. The NEI options hook BetterQuesting's item slots and cycling
 icons, and only load when NEI is installed.
 

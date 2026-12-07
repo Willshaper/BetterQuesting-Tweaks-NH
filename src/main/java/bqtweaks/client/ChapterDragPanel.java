@@ -8,7 +8,6 @@ import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiScreen;
 
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
@@ -30,7 +29,13 @@ import betterquesting.api2.utils.QuestTranslation;
  * Dragging only works while the list's Lock Tray button is unlocked, so a locked tray keeps the order safe from stray
  * drags. A press on a chapter goes to the chapter's button as usual, so a plain click still opens it. Only once the
  * mouse moves a few pixels with the button held does it become a drag. Letting go drops the chapter, and the release
- * is kept from the button. Letting go outside the list cancels the drag.
+ * is kept from the button. Letting go outside the list cancels the drag. The eye buttons at the right end of the rows
+ * never start a drag.
+ * </p>
+ *
+ * <p>
+ * The list shows hidden chapters only while the tray is unlocked, but BetterQuesting's padlock doesn't rebuild the
+ * list. So this panel, which is drawn every frame the list is open, rebuilds it when the padlock has changed.
  * </p>
  *
  * <p>
@@ -63,7 +68,10 @@ public class ChapterDragPanel implements IGuiPanel {
     private final List<UUID> rows;
     private final List<String> names;
     private final ChapterListHost host;
+    /** The Lock Tray was unlocked when the list was built. */
+    private final boolean builtUnlocked;
     private boolean enabled = true;
+    private boolean refreshQueued;
 
     private int pressedRow = -1;
     private int pressX;
@@ -76,11 +84,13 @@ public class ChapterDragPanel implements IGuiPanel {
     private long lastFrame;
     private float scrollCarry;
 
-    private ChapterDragPanel(CanvasScrolling list, List<UUID> rows, List<String> names, ChapterListHost host) {
+    private ChapterDragPanel(CanvasScrolling list, List<UUID> rows, List<String> names, ChapterListHost host,
+        boolean builtUnlocked) {
         this.list = list;
         this.rows = rows;
         this.names = names;
         this.host = host;
+        this.builtUnlocked = builtUnlocked;
         this.transform = new GuiRectangle(
             0,
             0,
@@ -93,12 +103,13 @@ public class ChapterDragPanel implements IGuiPanel {
     /**
      * Adds a drag panel for the chapter list BetterQuesting just built.
      *
-     * @param list    the chapter list
-     * @param buttons the list's chapter buttons, one per row, top to bottom
-     * @param host    the quest book screen
+     * @param list          the chapter list
+     * @param buttons       the list's chapter buttons, one per row, top to bottom
+     * @param host          the quest book screen
+     * @param builtUnlocked the Lock Tray was unlocked when the list was built
      */
     public static void attach(CanvasScrolling list,
-        List<PanelButtonStorage<Map.Entry<UUID, IQuestLine>>> buttons, ChapterListHost host) {
+        List<PanelButtonStorage<Map.Entry<UUID, IQuestLine>>> buttons, ChapterListHost host, boolean builtUnlocked) {
         List<UUID> rows = new ArrayList<>(buttons.size());
         List<String> names = new ArrayList<>(buttons.size());
 
@@ -108,10 +119,8 @@ public class ChapterDragPanel implements IGuiPanel {
             rows.add(entry.getKey());
             names.add(QuestTranslation.translateQuestLineName(entry));
         }
-        if (rows.size() > 1) {
-            // Not culled: the panel spans every row, and must see the mouse wherever the list is scrolled to.
-            list.addCulledPanel(new ChapterDragPanel(list, rows, names, host), false);
-        }
+        // Not culled: the panel spans every row, and must see the mouse wherever the list is scrolled to.
+        list.addCulledPanel(new ChapterDragPanel(list, rows, names, host, builtUnlocked), false);
     }
 
     @Override
@@ -137,7 +146,11 @@ public class ChapterDragPanel implements IGuiPanel {
         if (button == 0) {
             swallowRelease = false;
         }
-        if ((button == 0) && (mx >= ICON_WIDTH) && transform.contains(mx, my) && host.bqtweaks$canReorder()) {
+        if ((button == 0) && (rows.size() > 1)
+            && (mx >= ICON_WIDTH)
+            && (mx < transform.getWidth() - ChapterHideButtons.WIDTH)
+            && transform.contains(mx, my)
+            && host.bqtweaks$canReorder()) {
             pressedRow = Math.min(rows.size() - 1, my / ROW_HEIGHT);
             pressX = mx;
             pressY = my;
@@ -191,6 +204,10 @@ public class ChapterDragPanel implements IGuiPanel {
 
     @Override
     public void drawPanel(int mx, int my, float partialTick) {
+        if (!refreshQueued && (host.bqtweaks$canReorder() != builtUnlocked)) {
+            refreshQueued = true;
+            ClientTasks.refreshChaptersNextTick(host);
+        }
         if (pressedRow < 0) {
             return;
         }
@@ -288,27 +305,13 @@ public class ChapterDragPanel implements IGuiPanel {
 
         if (order != null) {
             ChapterOrder.save(order);
-            refreshNextTick();
+            refreshQueued = true;
+            ClientTasks.refreshChaptersNextTick(host);
         }
     }
 
     private void cancel() {
         pressedRow = -1;
         dragging = false;
-    }
-
-    /**
-     * Rebuilding the list replaces this panel and its buttons, so it waits for the next tick instead of happening in
-     * the middle of drawing the list or handling its mouse event.
-     */
-    private void refreshNextTick() {
-        Minecraft mc = Minecraft.getMinecraft();
-        GuiScreen screen = mc.currentScreen;
-
-        ClientTasks.nextTick(() -> {
-            if (mc.currentScreen == screen) {
-                host.bqtweaks$refreshChapters();
-            }
-        });
     }
 }

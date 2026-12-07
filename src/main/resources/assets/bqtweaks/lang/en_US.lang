@@ -1,5 +1,11 @@
-bqtweaks.chapterorder.command.usage=/chapterorder reset
-bqtweaks.chapterorder.command.help=Unlock the chapter list's Lock Tray padlock, then drag a chapter in the quest book to move it. "/chapterorder reset" goes back to the server's order here.
+bqtweaks.chapterorder.command.usage=/chapterorder reset | unhide
+bqtweaks.chapterorder.command.help=Unlock the chapter list's Lock Tray padlock, then drag a chapter in the quest book to move it, or click the eye at the end of its row to hide it. "/chapterorder reset" goes back to the server's order here, "/chapterorder unhide" shows every hidden chapter again.
 bqtweaks.chapterorder.command.reset=Chapter order reset. The quest book uses the server's order here again.
 bqtweaks.chapterorder.command.reset.none=There is no saved chapter order here. The quest book already uses the server's order.
+bqtweaks.chapterorder.command.unhide=Every hidden chapter is shown in the chapter list here again.
+bqtweaks.chapterorder.command.unhide.none=No chapters are hidden here.
 bqtweaks.btn.hide_completed_quest_lines=Hide Completed Quest Lines
+bqtweaks.btn.hide_chapter=Hide Chapter
+bqtweaks.tooltip.hide_chapter=Leaves it out of the list while the tray is locked
+bqtweaks.btn.show_chapter=Show Chapter
+bqtweaks.tooltip.show_chapter=Hidden: listed only while the tray is unlocked

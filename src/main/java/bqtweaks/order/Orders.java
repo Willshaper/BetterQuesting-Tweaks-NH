@@ -2,6 +2,7 @@ package bqtweaks.order;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -82,6 +83,30 @@ public final class Orders {
             return move(order, rows.get(from), rows.get(gap), false);
         }
         return move(order, rows.get(from), rows.get(rows.size() - 1), true);
+    }
+
+    /**
+     * Hides a chapter, or shows it again if it is hidden.
+     *
+     * @param hidden the hidden chapters
+     * @param id     the chapter to hide or show
+     * @param order  every chapter, in the order the player sees them
+     * @return the new hidden chapters, in {@code order}'s order, followed by any {@code order} lacks
+     */
+    public static <T> List<T> toggle(List<T> hidden, T id, List<T> order) {
+        Set<T> remaining = new LinkedHashSet<>(hidden);
+        List<T> result = new ArrayList<>(remaining.size() + 1);
+
+        if (!remaining.remove(id)) {
+            remaining.add(id);
+        }
+        for (T chapter : order) {
+            if (remaining.remove(chapter)) {
+                result.add(chapter);
+            }
+        }
+        result.addAll(remaining);
+        return result;
     }
 
     /**

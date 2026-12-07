@@ -7,10 +7,13 @@ import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.util.ChatComponentTranslation;
 
-/** {@code /chapterorder reset}: a client command, so it works on any server. */
+/**
+ * {@code /chapterorder reset} and {@code /chapterorder unhide}: client commands, so they work on any server.
+ */
 public class CommandChapterOrder extends CommandBase {
 
     private static final String RESET = "reset";
+    private static final String UNHIDE = "unhide";
 
     @Override
     public String getCommandName() {
@@ -39,6 +42,11 @@ public class CommandChapterOrder extends CommandBase {
                 new ChatComponentTranslation(
                     OrderStore.reset() ? "bqtweaks.chapterorder.command.reset"
                         : "bqtweaks.chapterorder.command.reset.none"));
+        } else if ((args.length == 1) && UNHIDE.equalsIgnoreCase(args[0])) {
+            sender.addChatMessage(
+                new ChatComponentTranslation(
+                    HiddenChapters.showAll() ? "bqtweaks.chapterorder.command.unhide"
+                        : "bqtweaks.chapterorder.command.unhide.none"));
         } else {
             sender.addChatMessage(new ChatComponentTranslation("bqtweaks.chapterorder.command.help"));
         }
@@ -46,6 +54,6 @@ public class CommandChapterOrder extends CommandBase {
 
     @Override
     public List<String> addTabCompletionOptions(ICommandSender sender, String[] args) {
-        return (args.length == 1) ? getListOfStringsMatchingLastWord(args, RESET) : Collections.emptyList();
+        return (args.length == 1) ? getListOfStringsMatchingLastWord(args, RESET, UNHIDE) : Collections.emptyList();
     }
 }

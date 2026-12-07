@@ -17,7 +17,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 /**
  * BetterQuesting Tweaks: small additions to the BetterQuesting quest book. Chapters can be dragged into your own order,
- * completed chapters can be hidden from the chapter list, and item slots can follow NEI's hidden items and favorites.
+ * chapters you pick and completed chapters can be hidden from the chapter list, and item slots can follow NEI's hidden
+ * items and favorites.
  *
  * <p>
  * Client-side only. Everything is saved on the player's PC and only changes what their own quest book shows, so the

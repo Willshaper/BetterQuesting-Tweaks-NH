@@ -20,4 +20,15 @@ public final class ChapterRows {
     public static boolean showsCheckMark(int flags) {
         return (flags & ALL_COMPLETE) != 0 && (flags & PENDING_CLAIM) == 0;
     }
+
+    /**
+     * @param flags         the row's flags
+     * @param hiddenByUser  the player hid the chapter
+     * @param hideCompleted Hide Completed Quest Lines is on
+     * @param arranging     the list's Lock Tray is unlocked, so hidden chapters are listed to be shown again
+     * @return true for the rows the chapter list leaves out
+     */
+    public static boolean leftOut(int flags, boolean hiddenByUser, boolean hideCompleted, boolean arranging) {
+        return (hideCompleted && showsCheckMark(flags)) || (hiddenByUser && !arranging);
+    }
 }

@@ -22,6 +22,20 @@ class ChapterRowsTest {
     }
 
     @Test
+    void hiddenChaptersAreLeftOutOnlyWhileTheTrayIsLocked() {
+        assertTrue(ChapterRows.leftOut(0, true, false, false));
+        assertFalse(ChapterRows.leftOut(0, true, false, true));
+        assertFalse(ChapterRows.leftOut(0, false, false, false));
+    }
+
+    @Test
+    void hideCompletedStillAppliesWhileTheTrayIsUnlocked() {
+        assertTrue(ChapterRows.leftOut(ChapterRows.ALL_COMPLETE, false, true, true));
+        assertTrue(ChapterRows.leftOut(ChapterRows.ALL_COMPLETE, true, true, true));
+        assertFalse(ChapterRows.leftOut(ChapterRows.ALL_COMPLETE, false, false, false));
+    }
+
+    @Test
     void unfinishedChaptersKeepTheirRows() {
         assertFalse(ChapterRows.showsCheckMark(0));
         assertFalse(ChapterRows.showsCheckMark(ChapterRows.PENDING_CLAIM));

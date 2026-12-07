@@ -94,4 +94,21 @@ class OrdersTest {
         assertEquals(2, Orders.gapAt(24, 16, 5));
         assertEquals(5, Orders.gapAt(500, 16, 5));
     }
+
+    @Test
+    void toggleHidesAChapterInThePlayersOrder() {
+        assertEquals(list("a", "c"), Orders.toggle(list("c"), "a", list("a", "b", "c")));
+    }
+
+    @Test
+    void toggleShowsAHiddenChapterAgain() {
+        assertEquals(list("c"), Orders.toggle(list("a", "c"), "a", list("a", "b", "c")));
+        assertEquals(Collections.emptyList(), Orders.toggle(list("b"), "b", list("a", "b", "c")));
+    }
+
+    @Test
+    void toggleKeepsHiddenChaptersTheQuestBookLacks() {
+        // "gone" is not in the quest book (any more); it stays hidden, after the known ones.
+        assertEquals(list("a", "c", "gone"), Orders.toggle(list("gone", "c"), "a", list("a", "b", "c")));
+    }
 }

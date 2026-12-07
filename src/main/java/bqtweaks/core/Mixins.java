@@ -6,7 +6,8 @@ import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 public enum Mixins implements IMixins {
 
     QUEST_BOOK_CHAPTER_LIST(
-        new MixinBuilder("The player's own chapter order, with drag to move, and the Hide Completed Quest Lines button")
+        new MixinBuilder(
+            "The player's own chapter order with drag to move, hiding chapters, and the Hide Completed Quest Lines button")
             .addClientMixins("MixinGuiQuestLines")
             .setPhase(Phase.LATE)
             .addRequiredMod(TargetMods.BETTER_QUESTING)

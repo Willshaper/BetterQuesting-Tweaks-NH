@@ -13,6 +13,7 @@ public final class ClientSetup {
 
     public static void preInit(File configDirectory) {
         OrderStore.init(configDirectory);
+        HiddenChapters.init(configDirectory);
         ClientTasks.register();
         FMLCommonHandler.instance()
             .bus()
